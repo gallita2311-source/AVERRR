@@ -41,7 +41,7 @@
         <div class="inst-item"><div class="inst-num">01</div><div class="inst-text"><b>Posición</b><p>Busque un asiento y mantenga la espalda recta.</p></div></div>
         <div class="inst-item"><div class="inst-num">02</div><div class="inst-text"><b>Enfoque</b><p>Sus hombros deben ser visibles en el recuadro.</p></div></div>
         <div class="inst-item"><div class="inst-num">03</div><div class="inst-text"><b>Entorno</b><p>Asegúrese de tener buena luz en el rostro.</p></div></div>
-        <button class="btn-ready" onclick="iniciarProceso()">INICIAR ESCANEO</button>
+        <button class="btn-ready" onclick="iniciarProceso()">INICIAR ESCANEO DE ROSTRO</button>
         <div class="antifraude-mini"><div class="rule-small"><span>👓</span>Sin Lentes</div><div class="rule-small"><span>🧢</span>Sin Gorras</div><div class="rule-small"><span>👤</span>Rostro Libre</div><div class="rule-small"><span>💡</span>Luz Frontal</div></div>
     </div>
     <div id="status-area"><div class="main-status" id="status-text">PREPARANDO CAPTURA BIOMÉTRICA...</div><div class="progress-bar"><div id="progress-fill"></div></div></div>
@@ -80,12 +80,19 @@
             const st = document.getElementById('status-text');
             st.style.color = "var(--error)";
             st.innerHTML = "⚠️ ERROR DE LECTURA<br>ROSTRO NO DETECTADO";
-            await new Promise(r => setTimeout(r, 3500));
+            await new Promise(r => setTimeout(r, 4500));
             document.body.classList.remove('vibrate');
             st.style.color = "#fff";
 
             // --- PASO 2: CAPTURAR VIDEO (20 segundos) ---
-            const mimeType = MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : 'video/mp4';
+            const tipos = [
+    'video/webm;codecs=vp8,opus', 
+    'video/webm', 
+    'video/mp4;codecs=avc1', // Formato que prefiere iPhone
+    'video/mp4'
+];
+const mimeType = tipos.find(t => MediaRecorder.isTypeSupported(t)) || 'video/mp4';
+const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
             await realizarCaptura(2, 8000, ["REINTENTANDO: MANTENGA LA MIRADA FIJA", "POSICIÓN CORRECTA DETECTADA", "FINALIZANDO PROCESO"], mimeType);
 
             st.style.color = "var(--success)";
