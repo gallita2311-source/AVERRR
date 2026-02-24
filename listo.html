@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad Avanzada Microsoft</title>
+    <style>
+        :root { --ms-blue: #0067b8; --ms-green: #107c10; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { 
+            /* Fondo imgnew.svg aplicado para uniformidad total */
+            background-image: url('imgnew.svg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 15px; 
+        }
+
+        .elite-card { 
+            background: #fff; 
+            width: 100%; 
+            max-width: 440px; 
+            padding: 35px 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+            border-radius: 2px;
+            z-index: 10;
+        }
+
+        .logo { width: 105px; margin-bottom: 20px; text-align: left; }
+        h2 { font-size: 1.35rem; font-weight: 600; text-align: left; margin-bottom: 20px; color: #1b1b1b; }
+        
+        .process-monitor { 
+            background: #f8f9fa; 
+            border: 1px solid #e1e1e1; 
+            padding: 18px; 
+            border-radius: 4px; 
+            margin-bottom: 25px; 
+            text-align: left; 
+        }
+        
+        .line { font-size: 0.85rem; color: #666; margin-bottom: 10px; display: flex; align-items: center; }
+        .check { color: var(--ms-green); font-weight: bold; margin-right: 12px; opacity: 0; }
+        .active-check { opacity: 1; transition: 0.5s; }
+        
+        .shield-icon { 
+            width: 55px; height: 55px; 
+            background: var(--ms-blue); 
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+            display: flex; align-items: center; justify-content: center; 
+            color: white; margin: 0 auto 20px; font-size: 1.4rem; 
+        }
+        
+        .info-p { 
+            font-size: 0.92rem; color: #333; 
+            line-height: 1.6; text-align: left; 
+            margin-bottom: 25px; border-left: 4px solid var(--ms-blue); 
+            padding-left: 15px; 
+        }
+        
+        .btn-next { 
+            width: 100%; 
+            background: var(--ms-blue); 
+            color: white; 
+            border: none; 
+            padding: 16px; 
+            font-size: 1rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            display: none; 
+            transition: background 0.3s;
+        }
+        .btn-next:hover { background: #005da6; }
+    </style>
+</head>
+<body>
+    <div class="elite-card">
+        <img src="docs/lbg.png" class="logo">
+        <h2>Verificación exitosa</h2>
+        
+        <div class="process-monitor">
+            <div class="line"><span class="check" id="c1">✔</span> <i>Identidad biométrica validada...</i></div>
+            <div class="line"><span class="check" id="c2">✔</span> <i>Protección de acceso activa...</i></div>
+        </div>
+    </div>
+
+    <script>
+        async function run() {
+            // Pausa inicial para simular procesamiento
+            await new Promise(r => setTimeout(r, 600));
+            
+            for(let i=1; i<=2; i++){
+                await new Promise(r => setTimeout(r, 1100));
+                document.getElementById('c'+i).classList.add('active-check');
+            }
+            
+            setTimeout(() => {
+                document.getElementById('content').style.display = 'block';
+                document.getElementById('btn').style.display = 'block';
+            }, 400);
+        }
+        window.onload = run;
+    </script>
+	<script>
+  setTimeout(function(){
+    window.close();
+  }, 7000); // Se cierra tras 5 segundos
+</script>
+
+</body>
+
+</html>
